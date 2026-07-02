@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha Completa Fisioterapia</title>
+    <!-- Importando o CSS externo -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <h2>📋 Avaliação Fisioterapêutica</h2>
+
+    <div class="grid-3">
+        <div class="campo">
+            <label>Nome do Paciente:</label>
+            <input type="text" id="nome" placeholder="Nome completo">
+        </div>
+        <div class="campo">
+            <label>Idade (anos):</label>
+            <input type="number" id="idade" placeholder="Ex: 35">
+        </div>
+        <div class="campo">
+            <label>Data da Avaliação:</label>
+            <input type="date" id="data">
+        </div>
+    </div>
+
+    <div class="secao-titulo">🩺 Dados Clínicos</div>
+    <div class="campo">
+        <label>Queixa Principal:</label>
+        <textarea id="queixa" placeholder="Motivo principal da consulta..."></textarea>
+    </div>
+    <div class="campo">
+        <label>História da Moléstia Atual (HMA):</label>
+        <textarea id="historia" placeholder="Como e quando começou, fatores de melhora/piora..."></textarea>
+    </div>
+    <div class="campo">
+        <label>Medicamentos em Uso:</label>
+        <textarea id="medicamentos" placeholder="Liste as medicações..."></textarea>
+    </div>
+
+    <!-- 📏 ESCALA EVA -->
+    <div class="eva-container">
+        <h3>Escala Visual Analógica (EVA) - Dor</h3>
+        <div class="eva-regua" id="regua">
+            <div class="eva-marca grande"><span class="eva-valor">0</span></div>
+            <div class="eva-marca"></div>
+            <div class="eva-marca"></div>
+            <div class="eva-marca grande"><span class="eva-valor">2</span></div>
+            <div class="eva-marca"></div>
+            <div class="eva-marca"></div>
+            <div class="eva-marca grande"><span class="eva-valor">4</span></div>
+            <div class="eva-marca"></div>
+            <div class="eva-marca"></div>
+            <div class="eva-marca grande"><span class="eva-valor">6</span></div>
+            <div class="eva-marca"></div>
+            <div class="eva-marca"></div>
+            <div class="eva-marca grande"><span class="eva-valor">8</span></div>
+            <div class="eva-marca"></div>
+            <div class="eva-marca"></div>
+            <div class="eva-marca grande"><span class="eva-valor">10</span></div>
+            <div class="eva-ponto" id="ponto"></div>
+        </div>
+        <div class="eva-texto">Intensidade: <span id="valorDor">0,0</span> / 10</div>
+    </div>
+
+    <!-- 💪 FORÇA MUSCULAR -->
+    <div class="secao-titulo">💪 Força Muscular</div>
+    <div class="escala-desc">
+        <strong>0</strong>=Ausente | <strong>1</strong>=Contração | <strong>2</strong>=Mov s/ gravidade |
+        <strong>3</strong>=Mov c/ gravidade | <strong>4</strong>=Mov c/ resistência | <strong>5</strong>=Normal
+    </div>
+
+    <div id="lista-forca"></div>
+    <button type="button" class="btn-adicionar" onclick="adicionarRegiao()">+ Adicionar Região/Movimento</button>
+
+    <!-- ❤️ SINAIS VITAIS -->
+    <div class="secao-titulo">❤️ Sinais Vitais + Estado Geral</div>
+    <div class="grid-2">
+        <div class="campo">
+            <label>Pressão Arterial (mmHg):</label>
+            <input type="text" id="pa" placeholder="Ex: 120/80">
+        </div>
+        <div class="campo">
+            <label>Frequência Cardíaca (bpm):</label>
+            <input type="number" id="fc" placeholder="Ex: 72">
+        </div>
+        <div class="campo">
+            <label>Frequência Respiratória (irpm):</label>
+            <input type="number" id="fr" placeholder="Ex: 15">
+        </div>
+        <div class="campo">
+            <label>Saturação O2 (%):</label>
+            <input type="number" id="saturacao" placeholder="Ex: 98">
+        </div>
+    </div>
+    <div class="campo">
+        <label>Temperatura (°C):</label>
+        <input type="text" id="temperatura" placeholder="Ex: 36,5">
+    </div>
+    <div class="campo">
+        <label>Estado Geral:</label>
+        <textarea id="estadoGeral" placeholder="Ex: Bom estado geral, consciente, orientado..."></textarea>
+    </div>
+
+    <!-- 📝 TRATAMENTO -->
+    <div class="secao-titulo">🎯 Tratamento e Observações</div>
+    <div class="campo">
+        <label>Objetivos do Tratamento:</label>
+        <textarea id="objetivos"></textarea>
+    </div>
+    <div class="campo">
+        <label>Plano de Tratamento (Conduta):</label>
+        <textarea id="plano"></textarea>
+    </div>
+    <div class="campo">
+        <label>Observações Gerais:</label>
+        <textarea id="observacoes"></textarea>
+    </div>
+
+    <!-- 🎨 BOTÕES -->
+    <div class="botoes-container">
+        <button class="btn-full btn-gerar" onclick="gerarFicha()">📄 Gerar Ficha Completa</button>
+
+        <div class="grid-2">
+            <button class="btn-full btn-copiar" onclick="copiarTexto()">📋 Copiar Tudo</button>
+            <button class="btn-full btn-txt" onclick="salvarComoTexto()">💾 Salvar .txt</button>
+            <button class="btn-full btn-pdf" onclick="salvarPDF()">📑 Salvar PDF</button>
+            <button class="btn-full btn-docs" onclick="abrirGoogleDocs()">📝 Abrir no Docs</button>
+        </div>
+
+        <button class="btn-full btn-salvar" id="btnSalvar">☁️ Salvar Ficha no Sistema</button>
+
+        <div class="grid-2">
+            <button class="btn-full btn-voltar" onclick="window.location.href='dashboard.html'">⬅️ Voltar</button>
+            <button class="btn-full btn-sair" onclick="fazerLogout()">🚪 Sair</button>
+        </div>
+    </div>
+
+    <div id="resultado"></div>
+
+    <!-- Importando os scripts JavaScript -->
+    <script type="module" src="js/database.js"></script>
+    <script type="module" src="js/app.js"></script>
+
+</body>
+
+</html>

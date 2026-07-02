@@ -1,0 +1,305 @@
+:root {
+    --primary: #2c3e50;
+    /* Azul escuro (quase preto) */
+    --success: #1e8449;
+    /* Verde floresta profundo */
+    --danger: #943126;
+    /* Vermelho queimado */
+    --warning: #b07d0f;
+    /* Dourado envelhecido */
+    --purple: #6c3483;
+    /* Roxo profundo */
+    --docs: #196f3d;
+    /* Verde esmeralda escuro */
+    --supabase: #27ae60;
+    /* Verde sólido */
+    --text-main: #34495e;
+    --bg-main: #ebedef;
+    /* Cinza muito claro para contraste */
+    --bg-card: #ffffff;
+    --border-radius: 6px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    padding: 20px;
+    background: var(--bg-main);
+    color: var(--text-main);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h2,
+h3 {
+    color: var(--text-main);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* LAYOUT DE GRID */
+.grid-container {
+    display: grid;
+    gap: 15px;
+}
+
+.grid-2 {
+    display: grid;
+    gap: 15px;
+}
+
+@media (min-width: 600px) {
+    .grid-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.secao-titulo {
+    background: #eaf2f8;
+    padding: 12px;
+    border-radius: var(--border-radius);
+    margin: 25px 0 15px;
+    color: var(--primary);
+    font-weight: 700;
+    border-left: 5px solid var(--primary);
+}
+
+/* INPUTS */
+.campo {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdde1;
+    border-radius: var(--border-radius);
+    font-size: 15px;
+    background: var(--bg-card);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.1);
+}
+
+/* FORÇA MUSCULAR */
+.forca-item {
+    background: #fff;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+    display: grid;
+    gap: 10px;
+    align-items: end;
+}
+
+@media (min-width: 600px) {
+    .forca-item {
+        grid-template-columns: 1.5fr 1.5fr 1fr 50px;
+    }
+}
+
+/* SISTEMA DE BOTÕES */
+.botoes-container {
+    display: grid;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+button {
+    color: white;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    font-size: 15px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Cores específicas */
+.btn-gerar {
+    background-color: var(--success);
+    font-size: 17px;
+}
+
+.btn-copiar {
+    background-color: var(--warning);
+}
+
+.btn-txt {
+    background-color: var(--purple);
+}
+
+.btn-pdf {
+    background-color: var(--primary);
+}
+
+.btn-docs {
+    background-color: var(--docs);
+}
+
+.btn-salvar {
+    background-color: var(--supabase);
+    color: #1e1e1e;
+    font-size: 17px;
+}
+
+.btn-voltar {
+    background-color: #7f8c8d;
+}
+
+.btn-sair {
+    background-color: var(--danger);
+}
+
+.btn-remover {
+    background-color: var(--danger);
+}
+
+/* RESULTADO */
+#resultado {
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    white-space: pre-line;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 20px;
+    display: none;
+}
+
+/* --- MANTENDO O DESIGN ORIGINAL DA RÉGUA --- */
+.eva-container {
+    margin: 25px 0;
+    padding: 25px 20px;
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #dcdde1;
+}
+
+.eva-regua {
+    position: relative;
+    max-width: 100%;
+    width: 400px;
+    height: 45px;
+    margin: 0 auto;
+    border-bottom: 3px solid #34495e;
+    /* Cor ajustada para combinar com o tom Dark Professional */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.eva-marca {
+    position: relative;
+    width: 1px;
+    height: 15px;
+    background: #34495e;
+}
+
+.eva-marca.grande {
+    height: 28px;
+    width: 2px;
+}
+
+.eva-valor {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+.eva-ponto {
+    position: absolute;
+    top: -8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--danger);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transform: translateX(-50%);
+    cursor: grab;
+    display: none;
+    z-index: 2;
+    transition: transform 0.1s;
+}
+
+.eva-ponto:active {
+    cursor: grabbing;
+    transform: translateX(-50%) scale(1.2);
+}
+
+.eva-texto {
+    text-align: center;
+    margin-top: 30px;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--danger);
+}
+
+.btn-login {
+    background-color: #1e8449;
+    /* Verde floresta profundo */
+    color: #ffffff;
+    /* Letra branca */
+    border: none;
+    padding: 14px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 20px;
+}
+
+.btn-login:hover {
+    background-color: #196f3d;
+    /* Escurece no hover */
+}
+
+.btn-login:active {
+    transform: scale(0.98);
+}

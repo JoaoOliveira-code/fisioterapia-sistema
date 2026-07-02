@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Avaliação Fisioterapêutica</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #dcdde1;
+        }
+
+        .login-logo {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        #msg-erro,
+        #msg-sucesso {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            display: none;
+        }
+
+        #msg-erro {
+            color: var(--danger);
+        }
+
+        #msg-sucesso {
+            color: var(--success);
+        }
+
+        /* Esconde a área de trocar senha por padrão */
+        #form-trocar-senha {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <div class="login-logo">🩺</div>
+
+        <!-- 🟢 TELA DE LOGIN PADRÃO -->
+        <div id="form-login">
+            <h2>Acesso Restrito</h2>
+            <div class="campo">
+                <label>E-mail:</label>
+                <input type="email" id="email" placeholder="seu@email.com">
+            </div>
+            <div class="campo">
+                <label>Senha:</label>
+                <input type="password" id="senha" placeholder="******">
+            </div>
+            <button type="button" class="btn-login" onclick="fazerLogin()">Entrar no Sistema</button>
+        </div>
+
+        <!-- 🔴 TELA DE TROCA DE SENHA OBRIGATÓRIA (Primeiro Acesso) -->
+        <div id="form-trocar-senha">
+            <h2 style="color: var(--danger);">🔒 Primeiro Acesso</h2>
+            <p style="text-align: center; margin-bottom: 15px; font-size: 14px; color: #666;">
+                Por segurança, você deve definir uma nova senha pessoal antes de continuar.
+            </p>
+            <div class="campo">
+                <label>Nova Senha (mínimo 6 caracteres):</label>
+                <input type="password" id="nova-senha" placeholder="Nova senha">
+            </div>
+            <div class="campo">
+                <label>Confirme a Nova Senha:</label>
+                <input type="password" id="confirma-senha" placeholder="Repita a nova senha">
+            </div>
+            <button type="button" class="btn-supabase" onclick="salvarNovaSenha()">Atualizar Senha e Entrar</button>
+        </div>
+
+        <div id="msg-erro"></div>
+        <div id="msg-sucesso"></div>
+    </div>
+
+    <!-- Script de Autenticação -->
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+
+</html>

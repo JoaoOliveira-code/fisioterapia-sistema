@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Pacientes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <h2>Meus Pacientes</h2>
+
+    <div id="lista-pacientes" style="margin: 20px 0;">
+        <p style="text-align: center; color: #666;">Carregando pacientes...</p>
+    </div>
+
+    <div class="acoes-botoes" style="display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn-adicionar" onclick="window.location.href='index.html'">+ Novo Paciente</button>
+        <button class="btn-remover" style="background: #7f8c8d;" onclick="fazerLogout()">🚪 Sair</button>
+    </div>
+
+    <script type="module">
+        // Importa as funções globais do seu arquivo de banco de dados
+        import './js/database.js';
+
+        async function carregarLista() {
+            // Chama a função definida no database.js
+            const fichas = await window.buscarFichas();
+            const container = document.getElementById('lista-pacientes');
+
+            if (!fichas || fichas.length === 0) {
+                container.innerHTML = "<p style='text-align:center;'>Nenhum paciente cadastrado até o momento.</p>";
+                return;
+            }
+
+            container.innerHTML = fichas.map(f => `
+                <div class="forca-item" onclick="window.location.href='index.html?id=${f.id}'" style="cursor:pointer; margin-bottom: 10px; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                    <strong>${f.nome}</strong><br>
+                    <small>Data da avaliação: ${f.data_avaliacao}</small>
+                </div>
+            `).join('');
+        }
+
+        // Executa a carga ao abrir a página
+        carregarLista();
+    </script>
+</body>
+
+</html>
